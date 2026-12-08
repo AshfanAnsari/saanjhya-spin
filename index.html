@@ -100,12 +100,49 @@
     position:absolute;bottom:76px;left:50%;transform:translateX(-50%);z-index:3;
     color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:6px;
   }
-  .scroll-hint .line{width:1px;height:30px;background:var(--ink-soft);display:block;animation:drip 2.2s ease-in-out infinite;transform-origin:top}
-  @keyframes drip{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+  .scroll-hint .line{width:1px;height:30px;background:var(--ink-soft);display:block;animation:pulse-line 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes pulse-line{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
   .hero-frame-count{
     position:absolute;top:84px;right:20px;z-index:3;color:var(--ink-soft);
     font-size:11px;font-weight:700;letter-spacing:.22em;
   }
+
+  /* ---------- sideways outfit change ---------- */
+  .sideways{
+    position:relative;background:#F4F4F1;color:var(--ink);
+    min-height:100svh;overflow:clip;
+    display:flex;flex-direction:column;
+    padding:70px 0 28px;
+  }
+  .sideways-head{
+    position:absolute;top:0;left:0;right:0;z-index:5;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px;
+  }
+  .sideways-count{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--ink-soft)}
+  .sideways-viewport{flex:1;overflow:hidden;display:flex;align-items:center}
+  .sideways-track{display:flex;width:400vw;will-change:transform}
+  .side-panel{width:100vw;flex:none;display:flex;align-items:center;justify-content:center}
+  .side-panel img{height:min(66svh,660px);width:auto;will-change:transform,opacity}
+  .sideways-foot{position:relative;z-index:5;text-align:center;padding-top:4px}
+  .sideways-name{font-family:"Caveat Brush",cursive;font-weight:400;font-size:clamp(30px,5.4vw,44px);line-height:1}
+  .sideways-hint{color:var(--ink-soft);margin-top:6px}
+  html.reduced .sideways-viewport{overflow-x:auto}
+  html.reduced .sideways-track{transform:none!important}
+
+  /* ---------- weave macro ---------- */
+  .macro{position:relative;min-height:100svh;overflow:clip;background:var(--dark)}
+  .macro img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    will-change:transform;
+  }
+  .macro-label{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;text-align:center;
+    color:#fff;text-shadow:0 2px 30px rgba(23,16,20,.5);pointer-events:none;
+  }
+  .macro-label h2{font-family:"Caveat Brush",cursive;font-weight:400;font-size:clamp(54px,10vw,110px);line-height:.95}
+  .macro-shade{position:absolute;inset:0;z-index:3;background:var(--dark);opacity:0;pointer-events:none}
 
   /* ---------- dark section ---------- */
   .drape{
@@ -197,6 +234,7 @@
   }
   @media (min-width:760px){
     .topbar{padding:22px 34px}
+    .sideways-head{padding:22px 34px}
     .hero-chip.left{left:34px}.hero-chip.right{right:34px}
     .hero-chip{bottom:30px}
     .drape-inner{grid-template-columns:.9fr 1.1fr;gap:48px}
@@ -233,6 +271,33 @@
   <div class="hero-chip left">Handblock Print</div>
   <div class="hero-chip right">Made in India</div>
   <div class="scroll-hint" aria-hidden="true"><span class="caps">Scroll to spin</span><span class="line"></span></div>
+</section>
+
+<!-- ================= SIDEWAYS — OUTFIT CHANGE ================= -->
+<section class="sideways" id="sideways">
+  <div class="sideways-head">
+    <span class="caps">Same Model — Four Looks</span>
+    <span class="sideways-count" id="sideCount" aria-hidden="true">01 / 04</span>
+  </div>
+  <div class="sideways-viewport" id="sideViewport">
+    <div class="sideways-track" id="sideTrack">
+      <figure class="side-panel"><img src="assets/model-01.webp" alt="The same model wearing the Gulnaar anarkali — deep rose handblock-printed gown with cream pomegranate print" width="700" height="1400" loading="lazy"></figure>
+      <figure class="side-panel"><img src="assets/model-02.webp" alt="The same model wearing the butter-yellow handblock-printed kurta set with matching pants and dupatta" width="700" height="1400" loading="lazy"></figure>
+      <figure class="side-panel"><img src="assets/model-03.webp" alt="The same model wearing the powder-blue paisley handblock-printed anarkali" width="700" height="1400" loading="lazy"></figure>
+      <figure class="side-panel"><img src="assets/model-04.webp" alt="The same model wearing the peach lehenga with maroon and gold block-printed hem border and an ivory dupatta" width="700" height="1400" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="sideways-foot">
+    <div class="sideways-name" id="sideName">Gulnaar Anarkali</div>
+    <div class="sideways-hint caps" aria-hidden="true">Scroll — the looks travel sideways</div>
+  </div>
+</section>
+
+<!-- ================= WEAVE MACRO ================= -->
+<section class="macro" id="macro" aria-label="Into the weave — an extreme close-up of the Gulnaar cloth">
+  <img id="macroImg" src="assets/weave-macro.webp" alt="Extreme close-up of the Gulnaar cloth — a cream pomegranate block-print motif woven into deep rose handloom cotton" width="1200" height="1200" loading="lazy">
+  <div class="macro-label" id="macroLabel"><span class="caps">Up Close</span><h2>Into the Weave</h2></div>
+  <div class="macro-shade" id="macroShade"></div>
 </section>
 
 <!-- ================= DARK / READ THE DRAPE ================= -->
@@ -317,6 +382,9 @@
   // Preload every turntable frame so scrubbing never waits on the network.
   var cache = [];
   for (var i=0;i<FRAMES;i++){ var im=new Image(); im.src=BASE+pad(i)+".webp"; cache.push(im); }
+  // Preload the sideways looks and the weave macro so scrubbing never waits.
+  ["assets/model-01.webp","assets/model-02.webp","assets/model-03.webp","assets/model-04.webp","assets/weave-macro.webp"]
+    .forEach(function(s){ var im=new Image(); im.src=s; });
 
   var heroImg = document.getElementById("heroImg");
   var drapeImg = document.getElementById("drapeImg");
@@ -349,6 +417,43 @@
       onUpdate:function(self){ setHero(self.progress); }
     });
     setHero(0);
+
+    // Sideways outfit change: one model, the track travels, outfits
+    // crossfade with a small lateral slide as each stop lands.
+    var sideNames = ["Gulnaar Anarkali","Kurta Set","Powder Anarkali","Lehenga"];
+    var sideCount = document.getElementById("sideCount");
+    var sideName = document.getElementById("sideName");
+    var sideImgs = document.querySelectorAll(".side-panel img");
+    var sideIdx = -1;
+    function setSide(p){
+      var pos = p*(sideNames.length-1);
+      sideImgs.forEach(function(img, i){
+        var d = i - pos, ad = Math.abs(d);
+        img.style.opacity = String(1 - Math.min(.5, ad*.5));
+        img.style.transform = "translateX("+(d*-26).toFixed(1)+"px) scale("+(1 - Math.min(.04, ad*.04)).toFixed(3)+")";
+      });
+      var idx = Math.round(pos);
+      if (idx!==sideIdx){ sideIdx=idx;
+        sideCount.textContent = "0"+(idx+1)+" / 04";
+        sideName.textContent = sideNames[idx];
+      }
+    }
+    var sideTl = gsap.timeline({
+      scrollTrigger:{ trigger:"#sideways", start:"top top", end:"+=220%", pin:true, scrub:.4, anticipatePin:1,
+        onUpdate:function(self){ setSide(self.progress); } }
+    });
+    sideTl.to("#sideTrack", { xPercent:-75, ease:"none", duration:1 }, 0);
+    setSide(0);
+
+    // Weave macro: the scroll pushes into the print until the motif and
+    // weave fill the screen, then the plum shade resolves into Read the Drape.
+    var macroTl = gsap.timeline({
+      scrollTrigger:{ trigger:"#macro", start:"top top", end:"+=130%", pin:true, scrub:.4, anticipatePin:1 }
+    });
+    macroTl.fromTo("#macroImg", { scale:1.05 }, { scale:2.4, ease:"none", duration:1 }, 0)
+           .to("#macroLabel", { opacity:0, y:-26, ease:"power1.out", duration:.2 }, 0)
+           .fromTo("#macroShade", { opacity:0 }, { opacity:1, ease:"power1.in", duration:.28 }, .72);
+
     var drapeTl = gsap.timeline({
       scrollTrigger:{ trigger:"#drape", start:"top top", end:"+=100%", pin:true, scrub:.4, anticipatePin:1,
         onUpdate:function(self){ setDrape(self.progress); } }
@@ -365,6 +470,15 @@
     // No-motion fallback: everything visible, garment front-on.
     setHero(0); setDrape(0);
     document.querySelectorAll(".drape-line").forEach(function(el){ el.style.opacity=1; el.style.transform="none"; });
+    // Sideways becomes a native sideways swipe; keep its counter honest.
+    document.documentElement.classList.add("reduced");
+    var sideVp = document.getElementById("sideViewport");
+    var fbNames = ["Gulnaar Anarkali","Kurta Set","Powder Anarkali","Lehenga"];
+    var fbCount = document.getElementById("sideCount"), fbName = document.getElementById("sideName"), fbIdx = -1;
+    sideVp.addEventListener("scroll", function(){
+      var idx = Math.min(3, Math.max(0, Math.round(sideVp.scrollLeft / sideVp.clientWidth)));
+      if (idx!==fbIdx){ fbIdx=idx; fbCount.textContent = "0"+(idx+1)+" / 04"; fbName.textContent = fbNames[idx]; }
+    }, { passive:true });
   }
 })();
 </script>
